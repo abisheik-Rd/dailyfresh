@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Fresh | All Products & Varieties</title>
+  
+ 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    
+    :root {
+      --primary-deep: #0f2a2a;
+      --primary-forest: #1d3d3d;
+      --primary-terra: #c47a4d;
+      --primary-cream: #fff9f0;
+      --primary-mist: #e8f0f0;
+      --accent-glow: #ffb86b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Satoshi', sans-serif;
+      background: var(--primary-deep);
+      color: var(--primary-cream);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+    }
+
+    
+    .custom-cursor {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--primary-terra);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: difference;
+      transform: translate(-50%, -50%);
+    }
+
+    
+    .navbar-cosmic {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1300px;
+      padding: 0.8rem 2rem;
+      background: rgba(15, 42, 42, 0.3);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(196, 122, 77, 0.2);
+      border-radius: 100px;
+      z-index: 1000;
+      transition: all 0.5s;
+    }
+
+    .navbar-scrolled {
+      background: rgba(29, 61, 61, 0.8);
+      border-color: var(--primary-terra);
+    }
+
+    .brand-unique {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary-cream), var(--primary-terra));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-link-unique {
+      color: var(--primary-cream) !important;
+      margin: 0 1.2rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .nav-link-unique:hover {
+      color: var(--primary-terra) !important;
+    }
+
+   
+    .lighting-effect {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), 
+                  rgba(196, 122, 77, 0.15) 0%, 
+                  rgba(15, 42, 42, 0.95) 60%,
+                  var(--primary-deep) 100%);
+    }
+
+    
+    .page-header {
+      padding-top: 120px;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .page-header h1 {
+      font-size: 4rem;
+      font-weight: 800;
+    }
+
+    .page-header span {
+      color: var(--primary-terra);
+      text-shadow: 0 0 20px rgba(196, 122, 77, 0.5);
+    }
+
+    
+    .category-section {
+      margin-bottom: 4rem;
+    }
+
+    .category-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .category-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-terra), transparent);
+    }
+
+    
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .product-card {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(196, 122, 77, 0.2);
+      border-radius: 30px 10px 30px 10px;
+      padding: 1.5rem;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary-terra);
+      box-shadow: 0 20px 30px -10px rgba(196, 122, 77, 0.4);
+    }
+
+    .product-badge {
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      background: var(--primary-terra);
+      color: white;
+      border-radius: 20px 5px 20px 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .product-badge.hot {
+      background: #ff4444;
+    }
+
+    .product-badge.bestseller {
+      background: #ffaa00;
+      color: var(--primary-deep);
+    }
+
+    .product-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--primary-cream);
+    }
+
+    .product-desc {
+      color: var(--primary-mist);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-price {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary-terra);
+      margin: 1rem 0;
+    }
+
+    .product-price small {
+      font-size: 0.9rem;
+      color: var(--primary-mist);
+    }
+
+    .product-features {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0;
+    }
+
+    .product-features li {
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+      color: var(--primary-mist);
+    }
+
+    .product-features li i {
+      color: var(--primary-terra);
+      margin-right: 0.5rem;
+    }
+
+    .btn-add {
+      background: transparent;
+      border: 2px solid var(--primary-terra);
+      color: var(--primary-cream);
+      padding: 0.8rem;
+      border-radius: 30px 5px 30px 5px;
+      width: 100%;
+      transition: all 0.3s;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-add:hover {
+      background: var(--primary-terra);
+      color: var(--primary-deep);
+    }
+
+   
+    .back-home {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: var(--primary-terra);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      z-index: 999;
+      transition: all 0.4s;
+      text-decoration: none;
+      animation: pulse 2s infinite;
+    }
+
+    .back-home:hover {
+      transform: scale(1.2) rotate(360deg);
+      background: var(--primary-cream);
+      color: var(--primary-terra);
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(196, 122, 77, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(196, 122, 77, 0.7); }
+    }
+
+   
+    .particle {
+      position: fixed;
+      width: 3px;
+      height: 3px;
+      background: var(--primary-terra);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.2;
+      animation: float 10s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      50% { opacity: 0.3; }
+      100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="custom-cursor" id="cursor"></div>
+
+<!-- Lighting Effect -->
+<div class="lighting-effect" id="lighting"></div>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+<!-- Navigation -->
+<nav class="navbar-cosmic" id="cosmicNav">
+  <div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center w-100">
+      <a class="brand-unique" href="index.html">DAILY FRESH</a>
+      
+      <div class="d-none d-lg-flex">
+        <a href="index.html" class="nav-link-unique">HOME</a>
+        <a href="#milk" class="nav-link-unique">MILK</a>
+        <a href="#paneer" class="nav-link-unique">PANEER</a>
+        <a href="#cheese" class="nav-link-unique">CHEESE</a>
+        <a href="#butter" class="nav-link-unique">BUTTER</a>
+      </div>
+      
+      <div class="d-flex gap-3">
+        <i class="bi bi-person fs-4" style="color: var(--primary-cream);"></i>
+        <i class="bi bi-bag fs-4" style="color: var(--primary-cream);"></i>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <h1>OUR <span>PRODUCTS</span></h1>
+    <p class="lead">Complete range with varieties & prices</p>
+  </div>
+</div>
+
+<div class="container py-4">
+
+  
+  <section id="milk" class="category-section">
+    <h2 class="category-title">🥛 FRESH MILK</h2>
+    <div class="product-grid">
+      
+      
+      <div class="product-card">
+        <span class="product-badge bestseller">BESTSELLER</span>
+        <h3 class="product-name">Full Cream Milk</h3>
+        <p class="product-desc">Rich & creamy - 6% fat (Amul Gold style)</p>
+        <div class="product-price">₹65 <small>/ Litre</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-droplet"></i> Fat: 6% | SNF: 9%</li>
+          <li><i class="bi bi-lightning"></i> Energy: 87 kcal/100ml</li>
+          <li><i class="bi bi-cup"></i> Perfect for kids & tea</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Full Cream Milk - ₹65/L')">ADD TO CART</button>
+      </div>
+
+   
+      <div class="product-card">
+        <h3 class="product-name">Toned Milk</h3>
+        <p class="product-desc">Everyday milk - 3% fat (Amul Taaza style)</p>
+        <div class="product-price">₹55 <small>/ Litre</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-droplet"></i> Fat: 3% | SNF: 8.5%</li>
+          <li><i class="bi bi-lightning"></i> Energy: 58 kcal/100ml</li>
+          <li><i class="bi bi-cup"></i> Perfect for daily use</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Toned Milk - ₹55/L')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <span class="product-badge">LOW FAT</span>
+        <h3 class="product-name">Skimmed Milk</h3>
+        <p class="product-desc">Low fat - 1.5% fat (Amul Slim & Trim style)</p>
+        <div class="product-price">₹48 <small>/ Litre</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-droplet"></i> Fat: 1.5% | SNF: 9%</li>
+          <li><i class="bi bi-lightning"></i> Energy: 46 kcal/100ml</li>
+          <li><i class="bi bi-heart"></i> Weight watcher's choice</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Skimmed Milk - ₹48/L')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <h3 class="product-name">Cow Milk</h3>
+        <p class="product-desc">Fresh cow milk - 3.5% fat (Amul Cow style)</p>
+        <div class="product-price">₹58 <small>/ Litre</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-droplet"></i> Fat: 3.5% | SNF: 8.5%</li>
+          <li><i class="bi bi-lightning"></i> Energy: 62 kcal/100ml</li>
+          <li><i class="bi bi-flower1"></i> Natural A2 protein</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Cow Milk - ₹58/L')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <span class="product-badge hot">PREMIUM</span>
+        <h3 class="product-name">Diamond Milk</h3>
+        <p class="product-desc">Extra creamy - 7% fat (Amul Diamond style)</p>
+        <div class="product-price">₹75 <small>/ Litre</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-droplet"></i> Fat: 7% | SNF: 9%</li>
+          <li><i class="bi bi-lightning"></i> Energy: 96 kcal/100ml</li>
+          <li><i class="bi bi-star"></i> For sweets & desserts</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Diamond Milk - ₹75/L')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <h3 class="product-name">Lactose Free Milk</h3>
+        <p class="product-desc">For lactose intolerant (Amul style)</p>
+        <div class="product-price">₹80 <small>/ Litre</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-droplet"></i> Fat: 3% | Lactose: 0.01%</li>
+          <li><i class="bi bi-lightning"></i> Easy to digest</li>
+          <li><i class="bi bi-heart"></i> All goodness of milk</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Lactose Free Milk - ₹80/L')">ADD TO CART</button>
+      </div>
+
+     
+      <div class="product-card">
+        <h3 class="product-name">Chai Special Milk</h3>
+        <p class="product-desc">Perfect for tea & coffee (Amul Chai Mazza)</p>
+        <div class="product-price">₹52 <small>/ Litre</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-droplet"></i> Fat: 3% | SNF: 8.5%</li>
+          <li><i class="bi bi-cup-hot"></i> Rich flavour for chai</li>
+          <li><i class="bi bi-lightning"></i> Homogenized</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Chai Special Milk - ₹52/L')">ADD TO CART</button>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="paneer" class="category-section">
+    <h2 class="category-title">🧈 FRESH PANEER</h2>
+    <div class="product-grid">
+      
+     
+      <div class="product-card">
+        <span class="product-badge bestseller">BESTSELLER</span>
+        <h3 class="product-name">Soft Paneer</h3>
+        <p class="product-desc">Fresh & soft cottage cheese (Amul Fresh Paneer)</p>
+        <div class="product-price">₹90 <small>/ 200g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Protein: 14g/100g</li>
+          <li><i class="bi bi-droplet"></i> Fat: 25%</li>
+          <li><i class="bi bi-flower1"></i> No preservatives</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Soft Paneer - ₹90/200g')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <span class="product-badge">CREAMY</span>
+        <h3 class="product-name">Malai Paneer</h3>
+        <p class="product-desc">Extra creamy texture (Amul Malai Paneer)</p>
+        <div class="product-price">₹100 <small>/ 200g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Rich & creamy</li>
+          <li><i class="bi bi-droplet"></i> High fat content</li>
+          <li><i class="bi bi-cup"></i> Perfect for curries</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Malai Paneer - ₹100/200g')">ADD TO CART</button>
+      </div>
+
+     
+      <div class="product-card">
+        <h3 class="product-name">Firm Paneer</h3>
+        <p class="product-desc">For grilling & tikkas</p>
+        <div class="product-price">₹95 <small>/ 200g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-grid"></i> Holds shape when cooked</li>
+          <li><i class="bi bi-fire"></i> Perfect for tikka</li>
+          <li><i class="bi bi-cup"></i> Grills beautifully</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Firm Paneer - ₹95/200g')">ADD TO CART</button>
+      </div>
+
+     
+      <div class="product-card">
+        <span class="product-badge hot">PREMIUM</span>
+        <h3 class="product-name">Smoked Paneer</h3>
+        <p class="product-desc">Signature smoky flavour</p>
+        <div class="product-price">₹120 <small>/ 200g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-fire"></i> Unique smoky taste</li>
+          <li><i class="bi bi-star"></i> Artisanal product</li>
+          <li><i class="bi bi-cup"></i> Chef's special</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Smoked Paneer - ₹120/200g')">ADD TO CART</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="cheese" class="category-section">
+    <h2 class="category-title">🧀 CHEESE VARIETIES</h2>
+    <div class="product-grid">
+      
+      
+      <div class="product-card">
+        <span class="product-badge bestseller">BESTSELLER</span>
+        <h3 class="product-name">Processed Cheese Block</h3>
+        <p class="product-desc">Cheddar cheese block (Amul Processed)</p>
+        <div class="product-price">₹150 <small>/ 200g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Fat: 26% | Protein: 20%</li>
+          <li><i class="bi bi-cake"></i> Melts evenly</li>
+          <li><i class="bi bi-cup"></i> For sandwiches & cooking</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Processed Cheese Block - ₹150/200g')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <h3 class="product-name">Cheese Slices</h3>
+        <p class="product-desc">Pre-sliced for sandwiches</p>
+        <div class="product-price">₹120 <small>/ 10 slices</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> 10 slices per pack</li>
+          <li><i class="bi bi-cake"></i> Individually wrapped</li>
+          <li><i class="bi bi-cup"></i> Perfect for burgers</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Cheese Slices - ₹120/10pcs')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <span class="product-badge hot">HOT SELLER</span>
+        <h3 class="product-name">Pizza Mozzarella</h3>
+        <p class="product-desc">Perfect melting cheese (Amul Pizza Cheese)</p>
+        <div class="product-price">₹180 <small>/ 250g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Excellent stretch</li>
+          <li><i class="bi bi-cake"></i> Low moisture</li>
+          <li><i class="bi bi-cup"></i> Perfect for pizzas</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Pizza Mozzarella - ₹180/250g')">ADD TO CART</button>
+      </div>
+
+     
+      <div class="product-card">
+        <h3 class="product-name">Emmental Cheese</h3>
+        <p class="product-desc">Swiss cheese with holes (Amul Emmental)</p>
+        <div class="product-price">₹250 <small>/ 200g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Nutty flavour</li>
+          <li><i class="bi bi-cake"></i> With natural eyes</li>
+          <li><i class="bi bi-cup"></i> For cheese platters</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Emmental Cheese - ₹250/200g')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <h3 class="product-name">Gouda Cheese</h3>
+        <p class="product-desc">Dutch mild cheese (Amul Gouda)</p>
+        <div class="product-price">₹220 <small>/ 200g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Mild fruity flavour</li>
+          <li><i class="bi bi-cake"></i> Sweet taste</li>
+          <li><i class="bi bi-cup"></i> Perfect for snacking</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Gouda Cheese - ₹220/200g')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <h3 class="product-name">Cheese Spread (Plain)</h3>
+        <p class="product-desc">Creamy spread for bread</p>
+        <div class="product-price">₹90 <small>/ 200g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Easy to spread</li>
+          <li><i class="bi bi-cake"></i> 20% fat</li>
+          <li><i class="bi bi-cup"></i> 9 flavours available</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Cheese Spread Plain - ₹90/200g')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <h3 class="product-name">Cheese Spread (Garlic)</h3>
+        <p class="product-desc">With garlic flavour</p>
+        <div class="product-price">₹95 <small>/ 200g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Garlic infused</li>
+          <li><i class="bi bi-cake"></i> Perfect for garlic bread</li>
+          <li><i class="bi bi-cup"></i> Spread & enjoy</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Cheese Spread Garlic - ₹95/200g')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <h3 class="product-name">Cheese Spread (Jeera)</h3>
+        <p class="product-desc">With cumin flavour</p>
+        <div class="product-price">₹95 <small>/ 200g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Cumin flavoured</li>
+          <li><i class="bi bi-cake"></i> Indian twist</li>
+          <li><i class="bi bi-cup"></i> Unique taste</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Cheese Spread Jeera - ₹95/200g')">ADD TO CART</button>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="butter" class="category-section">
+    <h2 class="category-title">🧈 BUTTER</h2>
+    <div class="product-grid">
+      
+     
+      <div class="product-card">
+        <span class="product-badge bestseller">BESTSELLER</span>
+        <h3 class="product-name">Salted Butter</h3>
+        <p class="product-desc">Classic salted butter (Amul Butter)</p>
+        <div class="product-price">₹55 <small>/ 100g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Fat: 80%</li>
+          <li><i class="bi bi-cake"></i> Energy: 722 kcal/100g</li>
+          <li><i class="bi bi-cup"></i> For toast & cooking</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Salted Butter - ₹55/100g')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <h3 class="product-name">Unsalted Butter</h3>
+        <p class="product-desc">No salt added (Amul Unsalted)</p>
+        <div class="product-price">₹58 <small>/ 100g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Pure butter taste</li>
+          <li><i class="bi bi-cake"></i> For baking</li>
+          <li><i class="bi bi-cup"></i> No added salt</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Unsalted Butter - ₹58/100g')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <span class="product-badge">LOW FAT</span>
+        <h3 class="product-name">Lite Butter</h3>
+        <p class="product-desc">Low fat spread (Amul Lite)</p>
+        <div class="product-price">₹65 <small>/ 100g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> 60% less fat</li>
+          <li><i class="bi bi-cake"></i> With Omega-3</li>
+          <li><i class="bi bi-cup"></i> For health conscious</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Lite Butter - ₹65/100g')">ADD TO CART</button>
+      </div>
+
+    
+      <div class="product-card">
+        <h3 class="product-name">Garlic Butter</h3>
+        <p class="product-desc">With garlic flavour</p>
+        <div class="product-price">₹60 <small>/ 100g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Garlic infused</li>
+          <li><i class="bi bi-cake"></i> For garlic bread</li>
+          <li><i class="bi bi-cup"></i> Ready to use</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Garlic Butter - ₹60/100g')">ADD TO CART</button>
+      </div>
+
+    
+      <div class="product-card">
+        <h3 class="product-name">Cooking Butter</h3>
+        <p class="product-desc">For Indian cooking</p>
+        <div class="product-price">₹52 <small>/ 100g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> High smoke point</li>
+          <li><i class="bi bi-cake"></i> For curries & dal</li>
+          <li><i class="bi bi-cup"></i> Adds rich flavour</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Cooking Butter - ₹52/100g')">ADD TO CART</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="category-section">
+    <h2 class="category-title">✨ PURE GHEE</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <span class="product-badge hot">PREMIUM</span>
+        <h3 class="product-name">Pure Desi Ghee</h3>
+        <p class="product-desc">Traditional clarified butter</p>
+        <div class="product-price">₹450 <small>/ Litre</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> 100% pure</li>
+          <li><i class="bi bi-cake"></i> Aromatic</li>
+          <li><i class="bi bi-cup"></i> Traditional method</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Pure Ghee - ₹450/L')">ADD TO CART</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="category-section">
+    <h2 class="category-title">🥄 FRESH CURD</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <h3 class="product-name">Fresh Curd</h3>
+        <p class="product-desc">Thick & creamy (Amul Masti Dahi)</p>
+        <div class="product-price">₹40 <small>/ 400g</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Live cultures</li>
+          <li><i class="bi bi-cake"></i> Probiotic</li>
+          <li><i class="bi bi-cup"></i> Fresh daily</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Fresh Curd - ₹40/400g')">ADD TO CART</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="category-section">
+    <h2 class="category-title">🥤 FLAVORED MILK</h2>
+    <div class="product-grid">
+      
+      
+      <div class="product-card">
+        <span class="product-badge">KIDS FAV</span>
+        <h3 class="product-name">Chocolate Milk</h3>
+        <p class="product-desc">Amul Kool Koko style</p>
+        <div class="product-price">₹25 <small>/ 200ml</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Rich chocolate</li>
+          <li><i class="bi bi-cake"></i> Protein: 3.8g</li>
+          <li><i class="bi bi-cup"></i> Ready to drink</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Chocolate Milk - ₹25/200ml')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <h3 class="product-name">Mango Shake</h3>
+        <p class="product-desc">Amul Kool Mango style</p>
+        <div class="product-price">₹30 <small>/ 200ml</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Real mango pulp</li>
+          <li><i class="bi bi-cake"></i> Refreshing</li>
+          <li><i class="bi bi-cup"></i> Summer special</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Mango Shake - ₹30/200ml')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <h3 class="product-name">Caramel Milk</h3>
+        <p class="product-desc">Amul Caramel Milk</p>
+        <div class="product-price">₹30 <small>/ 200ml</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> Caramel flavour</li>
+          <li><i class="bi bi-cake"></i> Unique taste</li>
+          <li><i class="bi bi-cup"></i> Ready to drink</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Caramel Milk - ₹30/200ml')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <h3 class="product-name">Memory Milk</h3>
+        <p class="product-desc">With Brahmi & herbs (Amul Memory Milk)</p>
+        <div class="product-price">₹35 <small>/ 200ml</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> With Ayurvedic herbs</li>
+          <li><i class="bi bi-cake"></i> Brahmi, Ashwagandha</li>
+          <li><i class="bi bi-cup"></i> Boosts memory</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Memory Milk - ₹35/200ml')">ADD TO CART</button>
+      </div>
+
+      
+      <div class="product-card">
+        <h3 class="product-name">Haldi Milk</h3>
+        <p class="product-desc">Turmeric milk (Amul Haldi Milk)</p>
+        <div class="product-price">₹30 <small>/ 200ml</small></div>
+        <ul class="product-features">
+          <li><i class="bi bi-cake"></i> With turmeric</li>
+          <li><i class="bi bi-cake"></i> Immunity booster</li>
+          <li><i class="bi bi-cup"></i> Ready to drink</li>
+        </ul>
+        <button class="btn-add" onclick="addToCart('Haldi Milk - ₹30/200ml')">ADD TO CART</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="category-section">
+    <h2 class="category-title">🍦 ICE CREAMS</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <h3 class="product-name">Vanilla Ice Cream</h3>
+        <p class="product-desc">Classic vanilla</p>
+        <div class="product-price">₹80 <small>/ 500ml</small></div>
+        <button class="btn-add" onclick="addToCart('Vanilla Ice Cream - ₹80/500ml')">ADD TO CART</button>
+      </div>
+      <div class="product-card">
+        <h3 class="product-name">Chocolate Ice Cream</h3>
+        <p class="product-desc">Rich chocolate</p>
+        <div class="product-price">₹90 <small>/ 500ml</small></div>
+        <button class="btn-add" onclick="addToCart('Chocolate Ice Cream - ₹90/500ml')">ADD TO CART</button>
+      </div>
+      <div class="product-card">
+        <h3 class="product-name">Strawberry Ice Cream</h3>
+        <p class="product-desc">Fruity flavour</p>
+        <div class="product-price">₹85 <small>/ 500ml</small></div>
+        <button class="btn-add" onclick="addToCart('Strawberry Ice Cream - ₹85/500ml')">ADD TO CART</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="text-center my-5">
+    <a href="index.html" class="btn-add" style="width: auto; padding: 1rem 3rem; display: inline-block;">
+      <i class="bi bi-arrow-left me-2"></i> BACK TO HOME
+    </a>
+  </div>
+</div>
+
+
+<a href="index.html" class="back-home" title="Back to Home">
+  <i class="bi bi-house-door-fill"></i>
+</a>
+
+<script>
+  
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  
+  const lighting = document.getElementById('lighting');
+  document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth) * 100;
+    const y = (e.clientY / window.innerHeight) * 100;
+    lighting.style.setProperty('--x', x + '%');
+    lighting.style.setProperty('--y', y + '%');
+  });
+
+  
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('cosmicNav');
+    nav.classList.toggle('navbar-scrolled', window.scrollY > 100);
+  });
+
+  
+  function createParticles() {
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDelay = Math.random() * 10 + 's';
+      container.appendChild(p);
+    }
+  }
+  createParticles();
+
+  
+  function addToCart(product) {
+    const toast = document.createElement('div');
+    toast.style.cssText = `
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      background: var(--primary-terra);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 40px 10px 40px 10px;
+      font-weight: 600;
+      z-index: 9999;
+      animation: slideIn 0.3s ease;
+      box-shadow: 0 10px 30px rgba(196,122,77,0.5);
+    `;
+    toast.innerHTML = ✅ ${product} added to cart!;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2000);
+  }
+</script>
+
+<style>
+  @keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  
+  a, button { cursor: none; }
+  html { scroll-behavior: smooth; }
+  
+  @media (max-width: 768px) {
+    .page-header h1 { font-size: 2.5rem; }
+    .category-title { font-size: 2rem; }
+  }
+</style>
+</body>
+</html>
